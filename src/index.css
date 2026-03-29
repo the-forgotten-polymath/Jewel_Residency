@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --luxury-white: #FFFFFF;
+  --luxury-beige: #F5F5DC;
+  --luxury-dark-green: #004225;
+  --luxury-gold: #D4AF37;
+  --luxury-dark-oak: #1A1A1A;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  scroll-behavior: smooth;
+}
+
+h1, h2, h3, h4, .font-serif {
+  font-family: 'Playfair Display', serif;
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.glass-dark {
+  background: rgba(0, 66, 37, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--luxury-dark-green);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--luxury-gold);
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-8 py-3 bg-luxury-gold text-white font-medium rounded-full transition-all duration-300 hover:bg-opacity-90 hover:scale-105 active:scale-95 shadow-lg;
+  }
+  
+  .btn-secondary {
+    @apply px-8 py-3 border-2 border-luxury-gold text-luxury-gold font-medium rounded-full transition-all duration-300 hover:bg-luxury-gold hover:text-white hover:scale-105 active:scale-95;
+  }
+
+  .section-title {
+    @apply text-4xl md:text-5xl lg:text-6xl font-serif text-luxury-dark-green mb-6 leading-tight;
+  }
+
+  .nav-link {
+    @apply relative text-luxury-dark-oak font-medium transition-colors hover:text-luxury-gold after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-luxury-gold after:transition-all hover:after:w-full;
+  }
+}
